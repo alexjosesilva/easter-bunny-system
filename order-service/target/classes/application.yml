@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: order-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/easter_bunny_orders
+  eureka:
+    client:
+      service-url:
+        defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 8002
+
+logging:
+  level:
+    com.easterbunny: DEBUG
+    org.springframework: INFO

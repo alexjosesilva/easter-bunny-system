@@ -1,0 +1,5 @@
+com/easterbunny/auth/controller/AuthController.class
+com/easterbunny/auth/repository/UserRepository.class
+com/easterbunny/auth/service/AuthService.class
+com/easterbunny/auth/domain/User.class
+com/easterbunny/auth/domain/User$UserBuilder.class
