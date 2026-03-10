@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Range;
 import org.springframework.data.redis.core.ReactiveRedisTemplate;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -40,7 +41,7 @@ public class PriorityQueueService {
 
     public Flux<OrderDTO> getQueuedOrders() {
         return reactiveRedisTemplate.opsForZSet()
-                .reverseRange(QUEUE_KEY, 0, -1)
+                .reverseRange(QUEUE_KEY, Range.closed(0L, 9L))
                 .map(json -> {
                     try {
                         return objectMapper.readValue(json, OrderDTO.class);
@@ -54,7 +55,7 @@ public class PriorityQueueService {
 
     public Mono<OrderDTO> getNextInQueue() {
         return reactiveRedisTemplate.opsForZSet()
-                .reverseRange(QUEUE_KEY, 0, 0)
+                .reverseRange(QUEUE_KEY, Range.closed(0L, 9L))
                 .next()
                 .map(json -> {
                     try {
@@ -101,7 +102,7 @@ public class PriorityQueueService {
 
     public Flux<OrderDTO> getProcessingOrders() {
         return reactiveRedisTemplate.opsForZSet()
-                .range(QUEUE_PROCESSING_KEY, 0, -1)
+                .range(QUEUE_PROCESSING_KEY, Range.closed(0L, 9L))
                 .map(json -> {
                     try {
                         return objectMapper.readValue(json, OrderDTO.class);

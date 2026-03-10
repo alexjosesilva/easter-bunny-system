@@ -4,5 +4,6 @@ public enum DeliveryPreference {
     EXPRESSA,     // Entrega rápida (prioridade)
     PADRAO,       // Entrega normal
     AGENDADA,     // Em horário/data específica
-    DISCRETA      // Surpresa (sem barulho, sem aviso)
+    DISCRETA,      // Surpresa (sem barulho, sem aviso)
+    CHOCOLATE      // Tipo de ovos
 }

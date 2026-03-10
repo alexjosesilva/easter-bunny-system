@@ -1,0 +1,6 @@
+com/easterbunny/order/domain/Order.class
+com/easterbunny/order/domain/Order$OrderBuilder.class
+com/easterbunny/order/service/OrderService$1.class
+com/easterbunny/order/controller/OrderController.class
+com/easterbunny/order/service/OrderService.class
+com/easterbunny/order/repository/OrderRepository.class

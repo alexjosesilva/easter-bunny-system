@@ -45,9 +45,9 @@ class OrderServiceTest {
                 .city("São Paulo")
                 .state("SP")
                 .wishList(Arrays.asList("Boneca", "Chocolates"))
-                .behaviorLevel(BehaviorLevel.EXCELLENT)
+                .behaviorLevel(BehaviorLevel.EXCELENTE)
                 .additionalNotes("Criança muito educada")
-                .deliveryPreference(DeliveryPreference.BASKET)
+                .deliveryPreference(DeliveryPreference.EXPRESSA)
                 .build();
 
         testOrder = Order.builder()
@@ -57,9 +57,9 @@ class OrderServiceTest {
                 .city("São Paulo")
                 .state("SP")
                 .wishList(Arrays.asList("Boneca", "Chocolates"))
-                .behaviorLevel(BehaviorLevel.EXCELLENT)
+                .behaviorLevel(BehaviorLevel.EXCELENTE)
                 .additionalNotes("Criança muito educada")
-                .deliveryPreference(DeliveryPreference.BASKET)
+                .deliveryPreference(DeliveryPreference.EXPRESSA)
                 .status(OrderStatus.PENDING)
                 .createdAt(LocalDateTime.now())
                 .priority(100)
@@ -146,7 +146,7 @@ class OrderServiceTest {
     @Test
     void testPriorityCalculation() {
         OrderDTO excellentOrder = testOrderDTO.toBuilder()
-                .behaviorLevel(BehaviorLevel.EXCELLENT)
+                .behaviorLevel(BehaviorLevel.EXCELENTE)
                 .build();
         when(orderRepository.save(any(Order.class)))
                 .thenAnswer(invocation -> {

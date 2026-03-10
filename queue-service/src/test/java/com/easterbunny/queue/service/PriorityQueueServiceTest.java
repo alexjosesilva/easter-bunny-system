@@ -50,7 +50,7 @@ class PriorityQueueServiceTest {
                 .city("Rio de Janeiro")
                 .state("RJ")
                 .wishList(Arrays.asList("Brinquedo"))
-                .behaviorLevel(BehaviorLevel.GOOD)
+                .behaviorLevel(BehaviorLevel.BOM)
                 .deliveryPreference(DeliveryPreference.CHOCOLATE)
                 .status(OrderStatus.IN_QUEUE)
                 .priority(75)

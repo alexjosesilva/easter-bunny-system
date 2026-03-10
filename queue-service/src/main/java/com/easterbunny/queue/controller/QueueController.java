@@ -3,6 +3,7 @@ package com.easterbunny.queue.controller;
 import com.easterbunny.queue.service.PriorityQueueService;
 import com.easterbunny.shared.dto.ApiResponse;
 import com.easterbunny.shared.dto.OrderDTO;
+import com.easterbunny.shared.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,9 +20,11 @@ public class QueueController {
     @PostMapping("/add")
     public Mono<ResponseEntity<ApiResponse<Void>>> addToQueue(@RequestBody OrderDTO order) {
         return queueService.addToQueue(order)
-                .map(__ -> ResponseEntity.ok(ApiResponse.ok(null, "Pedido adicionado à fila")))
+                .map(v -> ResponseEntity.ok(
+                        ApiResponse.<Void>ok(null, "Pedido adicionado à fila")
+                ))
                 .onErrorResume(e -> Mono.just(ResponseEntity.badRequest()
-                        .body(ApiResponse.error(e.getMessage(), null))));
+                        .body(ApiResponse.<Void>error(e.getMessage(), null))));
     }
 
     @GetMapping("/pending")
@@ -48,10 +51,13 @@ public class QueueController {
         return queueService.getQueuedOrders()
                 .filter(order -> order.getId().equals(orderId))
                 .next()
+                .switchIfEmpty(Mono.error(new ResourceNotFoundException("Pedido não encontrado na fila com ID: " + orderId)))
                 .flatMap(queueService::moveToProcessing)
-                .map(__ -> ResponseEntity.ok(ApiResponse.ok(null, "Pedido movido para processamento")))
+                .map(__ -> ResponseEntity.ok(
+                        ApiResponse.<Void>ok(null, "Pedido movido para processamento")
+                ))
                 .onErrorResume(e -> Mono.just(ResponseEntity.badRequest()
-                        .body(ApiResponse.error(e.getMessage(), null))));
+                        .body(ApiResponse.<Void>error(e.getMessage(), null))));
     }
 
     @GetMapping("/processing")

@@ -49,7 +49,7 @@ public class OrderService {
     public Mono<OrderDTO> getOrderById(String id) {
         return orderRepository.findById(id)
                 .map(this::toDTO)
-                .switchIfEmpty(Mono.error(new ResourceNotFoundException("ORDER_NOT_FOUND", "Pedido não encontrado")));
+                .switchIfEmpty(Mono.error(new ResourceNotFoundException("Pedido não encontrado" + id)));
     }
 
     public Flux<OrderDTO> getOrdersByStatus(OrderStatus status) {
@@ -96,10 +96,12 @@ public class OrderService {
 
     private Integer calculatePriority(BehaviorLevel behaviorLevel) {
         return switch (behaviorLevel) {
-            case EXCELLENT -> 100;
-            case GOOD -> 75;
-            case AVERAGE -> 50;
-            case POOR -> 25;
+            case EXCELENTE -> 100;
+            case BOM        -> 75;
+            case REGULAR    -> 50;
+            case TRAVESSO   -> 25;
+            default         -> 0;
+
         };
     }
 

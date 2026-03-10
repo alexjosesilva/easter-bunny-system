@@ -27,9 +27,9 @@ class OrderControllerIntegrationTest {
                 .city("Belo Horizonte")
                 .state("MG")
                 .wishList(Arrays.asList("Boneca", "Livro"))
-                .behaviorLevel(BehaviorLevel.EXCELLENT)
+                .behaviorLevel(BehaviorLevel.EXCELENTE)
                 .additionalNotes("Criança muito querida")
-                .deliveryPreference(DeliveryPreference.BASKET)
+                .deliveryPreference(DeliveryPreference.EXPRESSA)
                 .build();
 
         webTestClient.post()

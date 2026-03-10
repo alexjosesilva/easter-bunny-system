@@ -1,3 +1,4 @@
+com/easterbunny/shared/exception/ResourceNotFoundException.class
 com/easterbunny/shared/dto/ApiResponse$ApiResponseBuilder.class
 com/easterbunny/shared/dto/AuthRequest.class
 com/easterbunny/shared/dto/ApiResponse.class
