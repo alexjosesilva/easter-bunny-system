@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-10" agent="5.0" version="24.1.0" type="device">
+  <diagram id="classes" name="Diagrama de Classes - Backend Java">
+    <mxGraphModel dx="1400" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="2000">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITULO -->
+        <mxCell id="titulo" value="🏗️ Diagrama de Classes - Order Service" style="text;html=1;align=center;fontSize=20;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="200" y="10" width="1200" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- =============== CONTROLLER LAYER =============== -->
+        <!-- Order Controller -->
+        <mxCell id="orderController" value="&lt;&lt;interface&gt;&gt;&#10;OrderController&#10;────────────────&#10;- POST /orders&#10;- GET /orders/{id}&#10;- PUT /orders/{id}/status&#10;- GET /orders/status/{status}&#10;────────────────&#10;+ createOrder()&#10;+ getOrder()&#10;+ updateStatus()&#10;+ getByStatus()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=9;fontColor=#ffffff;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="50" y="100" width="220" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- =============== SERVICE LAYER =============== -->
+        <!-- Order Service -->
+        <mxCell id="orderService" value="OrderService&#10;────────────────&#10;- orderRepository&#10;- queueService&#10;- validationService&#10;────────────────&#10;+ createOrder(OrderDTO)&#10;+ getOrderById(String)&#10;+ updateOrderStatus()&#10;+ rejectOrder()&#10;+ getHighPriorityOrders()&#10;- calculatePriority()&#10;- toDTO(Order)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=9;fontColor=#ffffff;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="350" y="100" width="240" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Connection Controller -> Service -->
+        <mxCell id="conn-ctrl-svc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;endArrow=open;dashed=0;" edge="1" parent="1" source="orderController" target="orderService">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== REPOSITORY LAYER =============== -->
+        <!-- Order Repository -->
+        <mxCell id="orderRepository" value="&lt;&lt;interface&gt;&gt;&#10;OrderRepository&#10;extends ReactiveMongoRepository&#10;────────────────&#10;+ findByStatus()&#10;+ findByUserId()&#10;+ findByCityAndState()&#10;+ findByStatusAndMinPriority()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=9;fontColor=#ffffff;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="350" y="360" width="240" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Connection Service -> Repository -->
+        <mxCell id="conn-svc-repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;endArrow=open;dashed=0;" edge="1" parent="1" source="orderService" target="orderRepository">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== DOMAIN/ENTITY LAYER =============== -->
+        <!-- Order Entity -->
+        <mxCell id="orderEntity" value="Order&#10;@Document(collection=&quot;orders&quot;)&#10;────────────────&#10;- id: String&#10;- childName: String&#10;- childAge: Integer&#10;- city: String&#10;- state: String&#10;- wishList: List&lt;String&gt;&#10;- behaviorLevel: BehaviorLevel&#10;- status: OrderStatus&#10;- priority: Integer&#10;- createdAt: LocalDateTime&#10;- updatedAt: LocalDateTime" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=9;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="350" y="570" width="240" height="240" as="geometry" />
+        </mxCell>
+
+        <!-- Connection Repository -> Entity -->
+        <mxCell id="conn-repo-entity" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;endArrow=open;dashed=0;" edge="1" parent="1" source="orderRepository" target="orderEntity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== ENUMS =============== -->
+        <!-- OrderStatus Enum -->
+        <mxCell id="orderStatus" value="&lt;&lt;enum&gt;&gt;&#10;OrderStatus&#10;────────────────&#10;PENDING&#10;IN_QUEUE&#10;APPROVED&#10;REJECTED&#10;PROCESSING&#10;READY_TO_DELIVER&#10;DELIVERED&#10;CANCELLED" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=9;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="70" y="570" width="180" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- Connection Entity -> Enum -->
+        <mxCell id="conn-entity-status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=open;dashed=1;" edge="1" parent="1" source="orderEntity" target="orderStatus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- BehaviorLevel Enum -->
+        <mxCell id="behaviorLevel" value="&lt;&lt;enum&gt;&gt;&#10;BehaviorLevel&#10;────────────────&#10;EXCELLENT&#10;GOOD&#10;AVERAGE&#10;POOR" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=9;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="70" y="810" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Connection Entity -> BehaviorLevel -->
+        <mxCell id="conn-entity-behavior" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=open;dashed=1;" edge="1" parent="1" source="orderEntity" target="behaviorLevel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== DTO LAYER =============== -->
+        <!-- OrderDTO -->
+        <mxCell id="orderDTO" value="OrderDTO&#10;────────────────&#10;- id: String&#10;- childName: String&#10;- childAge: Integer&#10;- city: String&#10;- state: String&#10;- wishList: List&lt;String&gt;&#10;- behaviorLevel: BehaviorLevel&#10;- status: OrderStatus&#10;- priority: Integer&#10;- createdAt: LocalDateTime" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b4c7e7;strokeColor=#5b9bd5;fontSize=9;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="650" y="100" width="220" height="220" as="geometry" />
+        </mxCell>
+
+        <!-- Connection Service -> DTO -->
+        <mxCell id="conn-svc-dto" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=open;dashed=1;" edge="1" parent="1" source="orderService" target="orderDTO">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== OTHER SERVICES =============== -->
+        <!-- Validation Service -->
+        <mxCell id="validationSvc" value="ValidationService&#10;────────────────&#10;+ validateOrder()&#10;- validateAge()&#10;- validateWishList()&#10;- validateBehavior()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=9;fontColor=#ffffff;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="950" y="100" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Connection Service -> Validation -->
+        <mxCell id="conn-svc-validation" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=open;dashed=1;" edge="1" parent="1" source="orderService" target="validationSvc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== SHARED LIBS =============== -->
+        <!-- ApiResponse -->
+        <mxCell id="apiResponse" value="ApiResponse&lt;T&gt;&#10;────────────────&#10;- success: boolean&#10;- message: String&#10;- data: T&#10;- errors: List&lt;String&gt;&#10;- timestamp: LocalDateTime&#10;────────────────&#10;+ ok(T, String)&#10;+ error(String, List)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d9b3ff;strokeColor=#b399cc;fontSize=9;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="650" y="380" width="220" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- Connection Controller -> ApiResponse -->
+        <mxCell id="conn-ctrl-response" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=1;endArrow=open;dashed=1;" edge="1" parent="1" source="orderController" target="apiResponse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Exception Classes -->
+        <mxCell id="exceptions" value="Exceptions&#10;────────────────&#10;&lt;&lt;abstract&gt;&gt;&#10;BusinessException&#10;  ├── ResourceNotFoundException&#10;  ├── UnauthorizedException&#10;  └── ValidationException" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f4b183;strokeColor=#e87f5f;fontSize=9;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="950" y="380" width="220" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Connection Service -> Exceptions -->
+        <mxCell id="conn-svc-exceptions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ff0000;strokeWidth=1;endArrow=open;dashed=1;" edge="1" parent="1" source="orderService" target="exceptions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== LEGEND =============== -->
+        <mxCell id="legend" value="LEGEND:&#10;────────────────&#10;━━━━ Inheritance / Implements&#10;────── Dependency&#10;· · · · Association" style="text;html=1;align=left;fontSize=9;fillColor=#f0f0f0;strokeColor=#999999;rounded=1;padding=10;" parent="1" vertex="1">
+          <mxGeometry x="650" y="620" width="220" height="100" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

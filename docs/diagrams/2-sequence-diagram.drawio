@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-10" agent="5.0" version="24.1.0" type="device">
+  <diagram id="sequence" name="Diagrama de Sequência - Fluxo Completo">
+    <mxGraphModel dx="1200" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="2000">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITULO -->
+        <mxCell id="titulo" value="📊 Diagrama de Sequência - Fluxo de Pedido Completo" style="text;html=1;align=center;fontSize=20;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="200" y="10" width="1000" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ACTORS/ENTITIES -->
+        <!-- User -->
+        <mxCell id="user" value="👤 User&#10;(Browser)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#a9d08e;strokeColor=#70ad47;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="100" y="80" width="60" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend -->
+        <mxCell id="frontend-seq" value="🌐 Frontend&#10;(Angular)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffd966;strokeColor=#f0ad4e;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="280" y="80" width="120" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- API Gateway -->
+        <mxCell id="gateway-seq" value="🚪 API Gateway&#10;(Port 8000)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffd966;strokeColor=#f0ad4e;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="460" y="80" width="120" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Auth Service -->
+        <mxCell id="auth-seq" value="🔐 Auth Service&#10;(Port 8001)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="640" y="80" width="120" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Order Service -->
+        <mxCell id="order-seq" value="📋 Order Service&#10;(Port 8002)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="820" y="80" width="120" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Queue Service -->
+        <mxCell id="queue-seq" value="⏳ Queue Service&#10;(Port 8003)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1000" y="80" width="120" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Database -->
+        <mxCell id="db-seq" value="🗄️ MongoDB&#10;Orders DB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="1180" y="80" width="120" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- LIFELINES -->
+        <mxCell id="user-line" style="line;strokeColor=#000000;strokeWidth=2;html=1;dashed=1;" edge="1" parent="1" source="user" target="user">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="130" y="180" as="sourcePoint" />
+            <mxPoint x="130" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="frontend-line" style="line;strokeColor=#000000;strokeWidth=2;html=1;dashed=1;" edge="1" parent="1" source="frontend-seq" target="frontend-seq">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="340" y="180" as="sourcePoint" />
+            <mxPoint x="340" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="gateway-line" style="line;strokeColor=#000000;strokeWidth=2;html=1;dashed=1;" edge="1" parent="1" source="gateway-seq" target="gateway-seq">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="180" as="sourcePoint" />
+            <mxPoint x="520" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="auth-line" style="line;strokeColor=#000000;strokeWidth=2;html=1;dashed=1;" edge="1" parent="1" source="auth-seq" target="auth-seq">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="700" y="180" as="sourcePoint" />
+            <mxPoint x="700" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="order-line" style="line;strokeColor=#000000;strokeWidth=2;html=1;dashed=1;" edge="1" parent="1" source="order-seq" target="order-seq">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="180" as="sourcePoint" />
+            <mxPoint x="880" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="queue-line" style="line;strokeColor=#000000;strokeWidth=2;html=1;dashed=1;" edge="1" parent="1" source="queue-seq" target="queue-seq">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1060" y="180" as="sourcePoint" />
+            <mxPoint x="1060" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="db-line" style="line;strokeColor=#000000;strokeWidth=2;html=1;dashed=1;" edge="1" parent="1" source="db-seq" target="db-seq">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1240" y="180" as="sourcePoint" />
+            <mxPoint x="1240" y="1500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- SEQUENCE MESSAGES -->
+
+        <!-- 1. User Enter Credentials -->
+        <mxCell id="msg1" value="1: Enter Credentials" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="user" target="frontend-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="130" y="220" as="sourcePoint" />
+            <mxPoint x="280" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 2. POST /auth/login -->
+        <mxCell id="msg2" value="2: POST /auth/login (credentials)" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="frontend-seq" target="gateway-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="340" y="240" as="sourcePoint" />
+            <mxPoint x="460" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 3. Route to Auth Service -->
+        <mxCell id="msg3" value="3: Route /auth/login" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="gateway-seq" target="auth-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="520" y="260" as="sourcePoint" />
+            <mxPoint x="640" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 4. Authenticate User -->
+        <mxCell id="msg4" value="4: authenticate(username, password)" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0.5;entryY=0;exitX=0.5;exitY=0.5;rounded=0;strokeColor=#808080;strokeWidth=1;dashed=1;" edge="1" parent="1" source="auth-seq" target="db-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="700" y="280" as="sourcePoint" />
+            <mxPoint x="1240" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 5. User Found + Password Check -->
+        <mxCell id="msg5" value="5: User + Pwd Valid ✓" style="html=1;verticalAlign=bottom;endArrow=open;entryX=1;entryY=0;exitX=0.5;exitY=0.5;rounded=0;strokeColor=#70ad47;strokeWidth=2;dashed=1;" edge="1" parent="1" source="db-seq" target="auth-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="1240" y="300" as="sourcePoint" />
+            <mxPoint x="700" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 6. Generate JWT Token -->
+        <mxCell id="msg6" value="6: generateToken(user, role)" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0.5;entryY=0;exitX=0.5;exitY=0.5;rounded=0;strokeColor=#000000;strokeWidth=2;dashed=1;" edge="1" parent="1" source="auth-seq" target="auth-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="700" y="320" as="sourcePoint" />
+            <mxPoint x="750" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 7. Return JWT Token -->
+        <mxCell id="msg7" value="7: JWT Token + Metadata" style="html=1;verticalAlign=bottom;endArrow=open;entryX=1;entryY=0;exitX=0;exitY=0.5;rounded=0;strokeColor=#70ad47;strokeWidth=2;" edge="1" parent="1" source="auth-seq" target="gateway-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="640" y="340" as="sourcePoint" />
+            <mxPoint x="520" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 8. Return Token to Frontend -->
+        <mxCell id="msg8" value="8: 200 OK + Token" style="html=1;verticalAlign=bottom;endArrow=open;entryX=1;entryY=0;exitX=0;exitY=0.5;rounded=0;strokeColor=#70ad47;strokeWidth=2;" edge="1" parent="1" source="gateway-seq" target="frontend-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="460" y="360" as="sourcePoint" />
+            <mxPoint x="340" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 9. Token Stored (localStorage) -->
+        <mxCell id="msg9" value="9: Store Token&#10;(localStorage)" style="html=1;verticalAlign=bottom;endArrow=open;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#70ad47;strokeWidth=2;dashed=1;" edge="1" parent="1" source="frontend-seq" target="user">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="280" y="380" as="sourcePoint" />
+            <mxPoint x="160" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ========== SECOND PART: CREATE ORDER ========== -->
+
+        <!-- 10. Click Create Order -->
+        <mxCell id="msg10" value="10: Fill Order Form&#10;&amp; Submit" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="user" target="frontend-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="130" y="440" as="sourcePoint" />
+            <mxPoint x="280" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 11. POST /orders with JWT -->
+        <mxCell id="msg11" value="11: POST /orders&#10;Header: Authorization: Bearer &lt;JWT&gt;" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="frontend-seq" target="gateway-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="340" y="460" as="sourcePoint" />
+            <mxPoint x="460" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 12. Validate JWT -->
+        <mxCell id="msg12" value="12: validateToken(JWT)" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#000000;strokeWidth=2;dashed=1;" edge="1" parent="1" source="gateway-seq" target="auth-seq">
+          <mxGeometry width="1" relative="1" as="geometry">
+            <mxPoint x="520" y="480" as="sourcePoint" />
+            <mxPoint x="640" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 13. Token Valid ✓ -->
+        <mxCell id="msg13" value="13: Valid ✓&#10;X-User-Id Added" style="html=1;verticalAlign=bottom;endArrow=open;entryX=1;entryY=0;exitX=0;exitY=0.5;rounded=0;strokeColor=#70ad47;strokeWidth=2;dashed=1;" edge="1" parent="1" source="auth-seq" target="gateway-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="640" y="500" as="sourcePoint" />
+            <mxPoint x="520" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 14. Route to Order Service -->
+        <mxCell id="msg14" value="14: Route /orders&#10;with X-User-Id" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="gateway-seq" target="order-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="520" y="520" as="sourcePoint" />
+            <mxPoint x="820" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 15. Create Order in DB -->
+        <mxCell id="msg15" value="15: createOrder(OrderDTO)&#10;save to MongoDB" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#000000;strokeWidth=2;dashed=1;" edge="1" parent="1" source="order-seq" target="db-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="880" y="540" as="sourcePoint" />
+            <mxPoint x="1180" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 16. Order Saved + ID -->
+        <mxCell id="msg16" value="16: Order ID + Metadata" style="html=1;verticalAlign=bottom;endArrow=open;entryX=1;entryY=0;exitX=0.5;exitY=0.5;rounded=0;strokeColor=#70ad47;strokeWidth=2;dashed=1;" edge="1" parent="1" source="db-seq" target="order-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="1180" y="560" as="sourcePoint" />
+            <mxPoint x="880" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 17. Add to Queue -->
+        <mxCell id="msg17" value="17: addToQueue(Order)&#10;Calculate Priority" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#000000;strokeWidth=2;" edge="1" parent="1" source="order-seq" target="queue-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="880" y="580" as="sourcePoint" />
+            <mxPoint x="1000" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 18. Queue Confirmation -->
+        <mxCell id="msg18" value="18: Order in Queue ✓" style="html=1;verticalAlign=bottom;endArrow=open;entryX=1;entryY=0;exitX=0;exitY=0.5;rounded=0;strokeColor=#70ad47;strokeWidth=2;" edge="1" parent="1" source="queue-seq" target="order-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="1000" y="600" as="sourcePoint" />
+            <mxPoint x="880" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 19. Return Success to Gateway -->
+        <mxCell id="msg19" value="19: 201 Created&#10;OrderDTO" style="html=1;verticalAlign=bottom;endArrow=open;entryX=1;entryY=0;exitX=0;exitY=0.5;rounded=0;strokeColor=#70ad47;strokeWidth=2;" edge="1" parent="1" source="order-seq" target="gateway-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="820" y="620" as="sourcePoint" />
+            <mxPoint x="520" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 20. Return Success to Frontend -->
+        <mxCell id="msg20" value="20: 201 Created&#10;Order Confirmation" style="html=1;verticalAlign=bottom;endArrow=open;entryX=1;entryY=0;exitX=0;exitY=0.5;rounded=0;strokeColor=#70ad47;strokeWidth=2;" edge="1" parent="1" source="gateway-seq" target="frontend-seq">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="460" y="640" as="sourcePoint" />
+            <mxPoint x="340" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 21. Show Success Message -->
+        <mxCell id="msg21" value="21: Show Success&#10;&amp; Redirect" style="html=1;verticalAlign=bottom;endArrow=open;entryX=0;entryY=0;exitX=1;exitY=0.5;rounded=0;strokeColor=#70ad47;strokeWidth=2;" edge="1" parent="1" source="frontend-seq" target="user">
+          <mxGeometry width="100" relative="1" as="geometry">
+            <mxPoint x="280" y="660" as="sourcePoint" />
+            <mxPoint x="160" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- NOTES -->
+        <mxCell id="note1" value="⚡ Sync Communication (REST/HTTP)&#10;📭 Async Communication (RabbitMQ/Kafka)&#10;🔒 Security Gate (JWT Validation)" style="text;html=1;align=left;fontSize=9;fillColor=#f0f0f0;strokeColor=#999999;rounded=1;padding=10;" parent="1" vertex="1">
+          <mxGeometry x="100" y="750" width="400" height="80" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-10">
+  <diagram id="states" name="Order State Machine">
+    <mxGraphModel dx="1400" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITULO -->
+        <mxCell id="titulo" value="🔄 Diagrama de Estados - Order Lifecycle" style="text;html=1;align=center;fontSize=20;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="200" y="10" width="1000" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- START -->
+        <mxCell id="start" value="START" style="ellipse;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="580" y="60" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- PENDING -->
+        <mxCell id="pending" value="⏳ PENDING" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffd966;strokeColor=#f0ad4e;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="580" y="180" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- IN_QUEUE -->
+        <mxCell id="in-queue" value="📋 IN_QUEUE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=12;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="580" y="310" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- REJECTED (from PENDING) -->
+        <mxCell id="rejected1" value="❌ REJECTED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4b183;strokeColor=#e87f5f;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="350" y="180" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- APPROVED -->
+        <mxCell id="approved" value="✅ APPROVED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="580" y="440" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- REJECTED (from IN_QUEUE) -->
+        <mxCell id="rejected2" value="❌ REJECTED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4b183;strokeColor=#e87f5f;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="350" y="310" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- PROCESSING -->
+        <mxCell id="processing" value="🏭 PROCESSING" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=12;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="580" y="570" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- READY_TO_DELIVER -->
+        <mxCell id="ready" value="📦 READY_TO_DELIVER" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=11;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="580" y="700" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- IN_TRANSIT -->
+        <mxCell id="transit" value="🚚 IN_TRANSIT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="580" y="830" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- DELIVERED -->
+        <mxCell id="delivered" value="✅ DELIVERED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="580" y="960" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- END -->
+        <mxCell id="end" value="END" style="ellipse;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="580" y="1080" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- CANCELLED -->
+        <mxCell id="cancelled" value="⛔ CANCELLED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a6a6a6;strokeColor=#666666;fontSize=12;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="800" y="440" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- TRANSITIONS -->
+        <mxCell id="c1" edge="1" parent="1" source="start" target="pending"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c2" edge="1" parent="1" source="pending" target="in-queue"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c3" edge="1" parent="1" source="pending" target="rejected1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c4" edge="1" parent="1" source="in-queue" target="approved"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c5" edge="1" parent="1" source="in-queue" target="rejected2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c6" edge="1" parent="1" source="approved" target="processing"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c7" edge="1" parent="1" source="processing" target="ready"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c8" edge="1" parent="1" source="ready" target="transit"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c9" edge="1" parent="1" source="transit" target="delivered"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c10" edge="1" parent="1" source="delivered" target="end"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c11" edge="1" parent="1" source="rejected1" target="end"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c12" edge="1" parent="1" source="rejected2" target="end"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c13" edge="1" parent="1" source="approved" target="cancelled"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="cancelled" target="end"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

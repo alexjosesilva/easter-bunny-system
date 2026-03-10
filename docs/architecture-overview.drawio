@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-10" agent="5.0" version="24.1.0" type="device">
+  <diagram id="architecture-overview" name="Arquitetura Geral">
+    <mxGraphModel dx="1500" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- TITULO -->
+        <mxCell id="titulo" value="🐰 Easter Bunny Orders System - Microserviços" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="150" y="20" width="900" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER 1: FRONTEND -->
+        <mxCell id="layer1-title" value="CLIENT LAYER" style="text;html=1;align=center;fontSize=14;fontStyle=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="100" y="100" width="1000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Frontend -->
+        <mxCell id="frontend" value="🌐 Angular 16+ Frontend&#10;http://localhost:4200" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a9d08e;strokeColor=#70ad47;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="350" y="150" width="500" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER 2: API GATEWAY -->
+        <mxCell id="layer2-title" value="API GATEWAY LAYER - Spring Cloud Gateway (Port 8000)" style="text;html=1;align=center;fontSize=14;fontStyle=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="100" y="270" width="1000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- API Gateway -->
+        <mxCell id="api-gateway" value="API GATEWAY&#10;Spring Cloud Gateway&#10;Port: 8000&#10;&#10;- JWT Validation&#10;- Request Routing&#10;- CORS Handler&#10;- Rate Limiting" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffd966;strokeColor=#f0ad4e;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="200" y="320" width="800" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Conexão Frontend -> Gateway -->
+        <mxCell id="conn-frontend-gateway" edge="1" parent="1" source="frontend" target="api-gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER 3: MICROSERVICES -->
+        <mxCell id="layer3-title" value="MICROSERVICES LAYER" style="text;html=1;align=center;fontSize=14;fontStyle=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="100" y="480" width="1000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Auth Service -->
+        <mxCell id="auth-service" value="🔐 AUTH SERVICE&#10;Port: 8001&#10;&#10;- JWT Generation&#10;- User Auth&#10;- Token Validation&#10;- User Registry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="120" y="540" width="140" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Order Service -->
+        <mxCell id="order-service" value="📋 ORDER SERVICE&#10;Port: 8002&#10;&#10;- Create Orders&#10;- Manage Status&#10;- Filter Orders&#10;- Priority Calc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="290" y="540" width="140" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Queue Service -->
+        <mxCell id="queue-service" value="⏳ QUEUE SERVICE&#10;Port: 8003&#10;&#10;- Priority Queue&#10;- Order Management&#10;- Process Control&#10;- Kafka/Redis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="460" y="540" width="140" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Validation Service -->
+        <mxCell id="validation-service" value="✅ VALIDATION SERVICE&#10;Port: 8006&#10;&#10;- Validate Orders&#10;- Business Rules&#10;- Error Handling&#10;- Compliance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="630" y="540" width="140" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Delivery Service -->
+        <mxCell id="delivery-service" value="🚚 DELIVERY SERVICE&#10;Port: 8004&#10;&#10;- Manage Deliveries&#10;- Assign Operators&#10;- Track Status&#10;- Location Mgmt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="800" y="540" width="140" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Notification Service -->
+        <mxCell id="notification-service" value="📧 NOTIFICATION SERVICE&#10;Port: 8005&#10;&#10;- Email Alerts&#10;- SMS/Push&#10;- Event Listen&#10;- Template Mgmt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="970" y="540" width="140" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Conexões Gateway -> Services -->
+        <mxCell id="conn-gw-auth" edge="1" parent="1" source="api-gateway" target="auth-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn-gw-order" edge="1" parent="1" source="api-gateway" target="order-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn-gw-queue" edge="1" parent="1" source="api-gateway" target="queue-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn-gw-validation" edge="1" parent="1" source="api-gateway" target="validation-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn-gw-delivery" edge="1" parent="1" source="api-gateway" target="delivery-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="conn-gw-notification" edge="1" parent="1" source="api-gateway" target="notification-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER 4: SERVICE DISCOVERY -->
+        <mxCell id="layer4-title" value="SERVICE DISCOVERY &amp; CONFIG LAYER" style="text;html=1;align=center;fontSize=14;fontStyle=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="100" y="700" width="1000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Eureka -->
+        <mxCell id="eureka" value="🔍 EUREKA SERVER&#10;Port: 8761&#10;Service Discovery&#10;&amp; Registration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="150" y="760" width="180" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Config Server -->
+        <mxCell id="config-server" value="⚙️ CONFIG SERVER&#10;Centralized Config&#10;Properties Management" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="450" y="760" width="180" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Load Balancer -->
+        <mxCell id="load-balancer" value="⚖️ LOAD BALANCER&#10;Ribbon/Spring Cloud&#10;Client-side LB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="750" y="760" width="180" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER 5: DATA LAYER -->
+        <mxCell id="layer5-title" value="DATA LAYER - Databases &amp; Cache" style="text;html=1;align=center;fontSize=14;fontStyle=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="100" y="900" width="1000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- PostgreSQL -->
+        <mxCell id="postgres" value="🗄️ PostgreSQL&#10;Port: 5432&#10;&#10;- Users Table&#10;- Audit Logs&#10;- Auth Data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="150" y="960" width="140" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- MongoDB Orders -->
+        <mxCell id="mongodb-orders" value="📦 MongoDB Orders&#10;Port: 27017&#10;&#10;- Orders Collection&#10;- Order History&#10;- Timestamps" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="340" y="960" width="140" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- MongoDB Deliveries -->
+        <mxCell id="mongodb-deliveries" value="📦 MongoDB Deliveries&#10;Port: 27017&#10;&#10;- Deliveries Coll&#10;- Operators&#10;- Tracking Data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="530" y="960" width="140" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Redis -->
+        <mxCell id="redis" value="⚡ Redis Cache&#10;Port: 6379&#10;&#10;- Priority Queue&#10;- Session Cache&#10;- Real-time Data" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="960" width="140" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- Elasticsearch (Optional) -->
+        <mxCell id="elasticsearch" value="🔎 Elasticsearch&#10;Port: 9200&#10;&#10;- Logs Indexing&#10;- Search Engine&#10;- Analytics" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="910" y="960" width="140" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- LAYER 6: INFRASTRUCTURE -->
+        <mxCell id="layer6-title" value="INFRASTRUCTURE LAYER - Docker &amp; Orchestration" style="text;html=1;align=center;fontSize=14;fontStyle=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+          <mxGeometry x="100" y="1120" width="1000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Docker -->
+        <mxCell id="docker" value="🐳 DOCKER&#10;Containerization&#10;All Services" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b4c7e7;strokeColor=#5b9bd5;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="180" y="1180" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Docker Compose -->
+        <mxCell id="docker-compose" value="🎼 Docker Compose&#10;Local Orchestration&#10;Dev Environment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b4c7e7;strokeColor=#5b9bd5;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="420" y="1180" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Kubernetes -->
+        <mxCell id="kubernetes" value="☸️ Kubernetes&#10;Production Orchest.&#10;Auto-scaling" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b4c7e7;strokeColor=#5b9bd5;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="660" y="1180" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- CI/CD -->
+        <mxCell id="cicd" value="🚀 CI/CD Pipeline&#10;GitHub Actions&#10;Auto Deploy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b4c7e7;strokeColor=#5b9bd5;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="900" y="1180" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Service Interconnections -->
+        <mxCell id="conn-order-queue" edge="1" parent="1" source="order-service" target="queue-service">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="390" y="590" as="sourcePoint" />
+            <mxPoint x="420" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="conn-queue-validation" edge="1" parent="1" source="queue-service" target="validation-service">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="590" as="sourcePoint" />
+            <mxPoint x="590" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="conn-order-delivery" edge="1" parent="1" source="order-service" target="delivery-service">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="600" as="sourcePoint" />
+            <mxPoint x="800" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="conn-notification-all" edge="1" parent="1" source="notification-service" target="order-service">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="970" y="600" as="sourcePoint" />
+            <mxPoint x="430" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Data connections -->
+        <mxCell id="conn-auth-postgres" edge="1" parent="1" source="auth-service" target="postgres">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-order-mongodb" edge="1" parent="1" source="order-service" target="mongodb-orders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-delivery-mongodb" edge="1" parent="1" source="delivery-service" target="mongodb-deliveries">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-queue-redis" edge="1" parent="1" source="queue-service" target="redis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Service to Eureka -->
+        <mxCell id="conn-services-eureka" edge="1" parent="1" source="order-service" target="eureka">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

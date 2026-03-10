@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: notification-service
+  eureka:
+    client:
+      service-url:
+        defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 8005
+
+logging:
+  level:
+    com.easterbunny: DEBUG
+    org.springframework: INFO

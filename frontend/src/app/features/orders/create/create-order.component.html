@@ -1,0 +1,104 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <div class="card">
+        <div class="card-header bg-success text-white">
+          <h4 class="mb-0">📝 Criar Novo Pedido</h4>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Nome da Criança</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  formControlName="childName"
+                  placeholder="Ex: João Silva"
+                >
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Idade</label>
+                <input 
+                  type="number" 
+                  class="form-control" 
+                  formControlName="childAge"
+                  min="0"
+                  max="120"
+                >
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Cidade</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  formControlName="city"
+                  placeholder="Ex: São Paulo"
+                >
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Estado</label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  formControlName="state"
+                  placeholder="Ex: SP"
+                >
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Nível de Comportamento</label>
+                <select class="form-control" formControlName="behaviorLevel">
+                  <option value="">Selecione...</option>
+                  <option *ngFor="let level of behaviorLevels" [value]="level">
+                    {{ level }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Preferência de Entrega</label>
+                <select class="form-control" formControlName="deliveryPreference">
+                  <option value="">Selecione...</option>
+                  <option *ngFor="let pref of deliveryPreferences" [value]="pref">
+                    {{ pref }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Observações</label>
+              <textarea 
+                class="form-control" 
+                formControlName="additionalNotes"
+                rows="3"
+                placeholder="Adicione observações adicionais (opcional)"
+              ></textarea>
+            </div>
+
+            <div *ngIf="error" class="alert alert-danger">
+              {{ error }}
+            </div>
+
+            <button 
+              type="submit" 
+              class="btn btn-success w-100"
+              [disabled]="loading || form.invalid"
+            >
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              {{ loading ? 'Enviando...' : 'Criar Pedido' }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

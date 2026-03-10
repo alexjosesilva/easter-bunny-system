@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+          filters:
+            - RewritePath=/api/v1/auth/(?<segment>.*), /api/v1/auth/$\{segment}
+
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/v1/orders/**
+          filters:
+            - RewritePath=/api/v1/orders/(?<segment>.*), /api/v1/orders/$\{segment}
+            - name: JwtAuthenticationFilter
+
+        - id: queue-service
+          uri: lb://queue-service
+          predicates:
+            - Path=/api/v1/queue/**
+          filters:
+            - RewritePath=/api/v1/queue/(?<segment>.*), /api/v1/queue/$\{segment}
+            - name: JwtAuthenticationFilter
+
+        - id: delivery-service
+          uri: lb://delivery-service
+          predicates:
+            - Path=/api/v1/deliveries/**
+          filters:
+            - RewritePath=/api/v1/deliveries/(?<segment>.*), /api/v1/deliveries/$\{segment}
+            - name: JwtAuthenticationFilter
+
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/v1/notifications/**
+          filters:
+            - RewritePath=/api/v1/notifications/(?<segment>.*), /api/v1/notifications/$\{segment}
+            - name: JwtAuthenticationFilter
+
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:4200,http://localhost:3000"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+
+  eureka:
+    client:
+      service-url:
+        defaultZone: http://localhost:8761/eureka/
+
+server:
+  port: 8000
+
+logging:
+  level:
+    com.easterbunny: DEBUG
+    org.springframework.cloud.gateway: INFO

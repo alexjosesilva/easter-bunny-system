@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-10" agent="5.0" version="24.1.0" type="device">
+  <diagram id="delivery-flow" name="Fluxo de Entrega">
+    <mxGraphModel dx="1500" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITULO -->
+        <mxCell id="titulo" value="🚚 Fluxo de Entrega de Pedidos" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="150" y="20" width="900" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- APPROVED ORDER -->
+        <mxCell id="approved-order" value="✅ PEDIDO APROVADO&#10;Order Service&#10;Status: APPROVED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a9d08e;strokeColor=#70ad47;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="100" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 1. CREATE DELIVERY -->
+        <mxCell id="delivery-create" value="1️⃣ CREATE DELIVERY&#10;Delivery Service&#10;(Port 8004)&#10;&#10;Cria registro de entrega&#10;Status = PENDING" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="220" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-approved-delivery" edge="1" parent="1" source="approved-order" target="delivery-create">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 2. ASSIGN OPERATOR -->
+        <mxCell id="operator-assign" value="2️⃣ ASSIGN OPERATOR&#10;Delivery Service&#10;&#10;Atribui operador&#10;Baseado em localização&#10;Status = ASSIGNED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="360" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-create-assign" edge="1" parent="1" source="delivery-create" target="operator-assign">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3. NOTIFY OPERATOR -->
+        <mxCell id="notify-operator" value="3️⃣ NOTIFY OPERATOR&#10;Notification Service&#10;(Port 8005)&#10;&#10;Envia email/SMS/Push&#10;com detalhes da entrega" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="500" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-assign-notify" edge="1" parent="1" source="operator-assign" target="notify-operator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 4. IN TRANSIT -->
+        <mxCell id="in-transit" value="4️⃣ IN TRANSIT&#10;Delivery Service&#10;&#10;Operador iniciou entrega&#10;Status = IN_TRANSIT&#10;Rastreamento ativo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="640" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-notify-transit" edge="1" parent="1" source="notify-operator" target="in-transit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 5. DELIVERY CONFIRMATION -->
+        <mxCell id="delivery-confirm" value="5️⃣ DELIVERY CONFIRMATION&#10;Delivery Service&#10;&#10;Operador confirma entrega&#10;Com foto/assinatura&#10;Data e hora registradas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="780" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-transit-confirm" edge="1" parent="1" source="in-transit" target="delivery-confirm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DELIVERY SUCCESS DECISION -->
+        <mxCell id="delivery-success" value="Entrega&#10;Bem-sucedida?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="920" width="80" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-confirm-success" edge="1" parent="1" source="delivery-confirm" target="delivery-success">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DELIVERY FAILED -->
+        <mxCell id="delivery-failed" value="⚠️ FAILED&#10;Delivery Service&#10;&#10;Status = FAILED&#10;Retentar entrega&#10;Notificar usuário" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4b183;strokeColor=#e87f5f;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="150" y="920" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-failed" edge="1" parent="1" source="delivery-success" target="delivery-failed">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="960" as="sourcePoint" />
+            <mxPoint x="330" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- DELIVERY SUCCESS -->
+        <mxCell id="delivery-delivered" value="✅ DELIVERED&#10;Delivery Service&#10;Status = DELIVERED" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="700" y="920" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-delivered" edge="1" parent="1" source="delivery-success" target="delivery-delivered">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="960" as="sourcePoint" />
+            <mxPoint x="700" y="960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 6. NOTIFY CUSTOMER -->
+        <mxCell id="notify-customer" value="6️⃣ NOTIFY CUSTOMER&#10;Notification Service&#10;&#10;Envia confirmação&#10;de entrega ao cliente&#10;Email/SMS/Push" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="700" y="1070" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-notif-customer" edge="1" parent="1" source="delivery-delivered" target="notify-customer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- END SUCCESS -->
+        <mxCell id="end-success" value="🎉 FIM&#10;Pedido Entregue&#10;com Sucesso" style="ellipse;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="700" y="1220" width="150" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-end-success" edge="1" parent="1" source="notify-customer" target="end-success">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- RETRY PATH -->
+        <mxCell id="retry-delivery" value="🔄 RETRY&#10;Reagendar entrega" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="150" y="1070" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-retry" edge="1" parent="1" source="delivery-failed" target="retry-delivery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-retry-confirm" edge="1" parent="1" source="retry-delivery" target="in-transit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

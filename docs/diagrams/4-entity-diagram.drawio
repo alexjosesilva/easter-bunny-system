@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-10" agent="5.0" version="24.1.0" type="device">
+  <diagram id="entities" name="Diagrama de Entidades - Database Schema">
+    <mxGraphModel dx="1400" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1800">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITULO -->
+        <mxCell id="titulo" value="🗄️ Diagrama de Entidades - Banco de Dados" style="text;html=1;align=center;fontSize=20;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="200" y="10" width="1200" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- =============== POSTGRESQL TABLES =============== -->
+        <mxCell id="postgres-header" value="PostgreSQL (R2DBC)" style="text;html=1;align=center;fontSize=14;fontStyle=1;fillColor=#b4c7e7;strokeColor=#5b9bd5;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="70" width="250" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Users Table -->
+        <mxCell id="users-table" value="📋 USERS&#10;(PostgreSQL)&#10;─────────────────&#10;PK id: UUID&#10;FK username: VARCHAR(255)&#10;password: VARCHAR(255) [HASHED]&#10;email: VARCHAR(255)&#10;role: ENUM(ADMIN, MODERATOR, DELIVERY_OPERATOR, USER)&#10;active: BOOLEAN&#10;created_at: TIMESTAMP&#10;updated_at: TIMESTAMP&#10;last_login: TIMESTAMP&#10;─────────────────&#10;INDEX: username (UNIQUE)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=8;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="50" y="120" width="280" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Audit Logs Table -->
+        <mxCell id="audit-table" value="📋 AUDIT_LOGS&#10;(PostgreSQL)&#10;─────────────────&#10;PK id: UUID&#10;FK user_id: UUID&#10;action: VARCHAR(255)&#10;entity_type: VARCHAR(255)&#10;entity_id: VARCHAR(255)&#10;old_value: TEXT&#10;new_value: TEXT&#10;ip_address: VARCHAR(15)&#10;created_at: TIMESTAMP&#10;─────────────────&#10;INDEX: user_id, created_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=8;fontStyle=1;align=left;spacing=3;" parent="1" vertex="1">
+          <mxGeometry x="50" y="360" width="280" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Foreign Key relationship -->
+        <mxCell id="conn-users-audit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;endArrow=open;startArrow=none;" edge="1" parent="1" source="users-table" target="audit-table">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== MONGODB COLLECTIONS =============== -->
+        <mxCell id="mongo-header" value="MongoDB (NoSQL - Document Store)" style="text;html=1;align=center;fontSize=14;fontStyle=1;fillColor=#c5e0b4;strokeColor=#82b366;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="450" y="70" width="350" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Orders Collection -->
+        <mxCell id="orders-coll" value="📦 ORDERS (Collection)&#10;Database: easter_bunny_orders&#10;─────────────────────────────────&#10;_id: ObjectId&#10;childName: String&#10;childAge: Integer&#10;city: String&#10;state: String&#10;wishList: Array[String]&#10;behaviorLevel: String [ENUM]&#10;additionalNotes: String&#10;deliveryPreference: String [ENUM]&#10;status: String [ENUM]&#10;priority: Integer&#10;userId: String&#10;approvedBy: String&#10;rejectionReason: String&#10;createdAt: Date&#10;updatedAt: Date&#10;─────────────────────────────────&#10;INDEX: status, userId, priority&#10;INDEX: createdAt (TTL 90 days)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=8;fontStyle=1;align=left;spacing=2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="120" width="320" height="280" as="geometry" />
+        </mxCell>
+
+        <!-- Deliveries Collection -->
+        <mxCell id="deliveries-coll" value="📦 DELIVERIES (Collection)&#10;Database: easter_bunny_deliveries&#10;─────────────────────────────────&#10;_id: ObjectId&#10;orderId: String (FK)&#10;childName: String&#10;address: String&#10;city: String&#10;state: String&#10;deliveryPreference: String&#10;status: String [ENUM]&#10;assignedOperator: String&#10;estimatedDeliveryDate: Date&#10;actualDeliveryDate: Date&#10;deliveryNotes: String&#10;latitude: Double&#10;longitude: Double&#10;createdAt: Date&#10;updatedAt: Date&#10;─────────────────────────────────&#10;INDEX: orderId (UNIQUE)&#10;INDEX: status, assignedOperator&#10;INDEX: city, state" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=8;fontStyle=1;align=left;spacing=2;" parent="1" vertex="1">
+          <mxGeometry x="450" y="440" width="320" height="280" as="geometry" />
+        </mxCell>
+
+        <!-- Relationship -->
+        <mxCell id="conn-orders-deliveries" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=2;endArrow=open;dashed=1;" edge="1" parent="1" source="orders-coll" target="deliveries-coll">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== REDIS DATA STRUCTURES =============== -->
+        <mxCell id="redis-header" value="Redis (Cache & Queue)" style="text;html=1;align=center;fontSize=14;fontStyle=1;fillColor=#a9d08e;strokeColor=#70ad47;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="900" y="70" width="300" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Queue Sorted Set -->
+        <mxCell id="redis-queue" value="⚡ QUEUE (Sorted Set)&#10;Key: orders:queue&#10;─────────────────────────────────&#10;Score: Priority Value (0-100)&#10;Member: JSON Serialized Order&#10;  {&#10;    id: order-123,&#10;    childName: João,&#10;    priority: 85,&#10;    status: IN_QUEUE&#10;  }&#10;─────────────────────────────────&#10;Operation: ZADD, ZRANGE, ZREM&#10;TTL: 7 days&#10;Use: Priority Queue Management" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a9d08e;strokeColor=#70ad47;fontSize=8;fontStyle=1;align=left;spacing=2;" parent="1" vertex="1">
+          <mxGeometry x="900" y="120" width="300" height="240" as="geometry" />
+        </mxCell>
+
+        <!-- Session Store -->
+        <mxCell id="redis-sessions" value="⚡ SESSIONS (Hash)&#10;Key: session:{sessionId}&#10;─────────────────────────────────&#10;Field: username | Value: admin&#10;Field: userId | Value: user-123&#10;Field: role | Value: ADMIN&#10;Field: loginTime | Value: timestamp&#10;Field: lastActivity | Value: timestamp&#10;─────────────────────────────────&#10;Operation: HSET, HGET, HGETALL&#10;TTL: 1 hour&#10;Use: Session Management" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a9d08e;strokeColor=#70ad47;fontSize=8;fontStyle=1;align=left;spacing=2;" parent="1" vertex="1">
+          <mxGeometry x="900" y="400" width="300" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- Cache Store -->
+        <mxCell id="redis-cache" value="⚡ CACHE (String)&#10;Key: cache:{type}:{id}&#10;─────────────────────────────────&#10;cache:order:order-123&#10;cache:user:user-456&#10;Value: JSON Serialized Data&#10;─────────────────────────────────&#10;Operation: SET, GET, DEL&#10;TTL: 5-30 minutes (varies)&#10;Use: Read Cache" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#a9d08e;strokeColor=#70ad47;fontSize=8;fontStyle=1;align=left;spacing=2;" parent="1" vertex="1">
+          <mxGeometry x="900" y="650" width="300" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- =============== RELATIONSHIPS & CARDINALITY =============== -->
+        <mxCell id="relationships" value="RELATIONSHIPS:&#10;───────────────────────────────────&#10;USERS (1) ──→ (N) AUDIT_LOGS&#10;One user can have many audit logs&#10;&#10;ORDERS (1) ──→ (1) DELIVERIES&#10;One order has one delivery record&#10;&#10;ORDERS ──→ QUEUE (Redis Sorted Set)&#10;Order linked by ID, sorted by priority&#10;&#10;USERS ──→ SESSIONS (Redis Hash)&#10;User session stored in Redis with TTL" style="text;html=1;align=left;fontSize=9;fillColor=#f0f0f0;strokeColor=#999999;rounded=1;padding=10;" parent="1" vertex="1">
+          <mxGeometry x="50" y="620" width="400" height="200" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

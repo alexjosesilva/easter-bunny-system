@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-10" agent="5.0" version="24.1.0" type="device">
+  <diagram id="order-flow" name="Fluxo de Pedidos">
+    <mxGraphModel dx="1500" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITULO -->
+        <mxCell id="titulo" value="🐰 Fluxo de Processamento de Pedidos" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="150" y="20" width="900" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- START -->
+        <mxCell id="start" value="START&#10;Usuário Acessa&#10;Sistema" style="ellipse;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="450" y="100" width="150" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- 1. LOGIN -->
+        <mxCell id="step1" value="1️⃣ LOGIN&#10;Auth Service&#10;(Port 8001)&#10;&#10;Valida credenciais&#10;Gera JWT Token" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffd966;strokeColor=#f0ad4e;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="220" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-start-login" edge="1" parent="1" source="start" target="step1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 2. CREATE ORDER -->
+        <mxCell id="step2" value="2️⃣ CREATE ORDER&#10;Order Service&#10;(Port 8002)&#10;&#10;Recebe dados da criança&#10;Cria pedido em PENDING" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="360" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-login-create" edge="1" parent="1" source="step1" target="step2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 3. VALIDATE -->
+        <mxCell id="step3" value="3️⃣ VALIDATE&#10;Validation Service&#10;(Port 8006)&#10;&#10;Valida regras&#10;de negócio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="500" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-create-validate" edge="1" parent="1" source="step2" target="step3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- VALIDATION DECISION -->
+        <mxCell id="decision-valid" value="Válido?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="640" width="80" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-validate-decision" edge="1" parent="1" source="step3" target="decision-valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- REJECTED PATH -->
+        <mxCell id="reject-step" value="❌ REJECTED&#10;Order Service&#10;Status = REJECTED&#10;&#10;Notifica usuário&#10;Envia motivo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4b183;strokeColor=#e87f5f;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="150" y="640" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-invalid-reject" edge="1" parent="1" source="decision-valid" target="reject-step">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="680" as="sourcePoint" />
+            <mxPoint x="330" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- APPROVED PATH - 4. ADD TO QUEUE -->
+        <mxCell id="step4" value="4️⃣ ADD TO QUEUE&#10;Queue Service&#10;(Port 8003)&#10;&#10;Calcula prioridade&#10;Adiciona à fila Redis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="700" y="640" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-valid-queue" edge="1" parent="1" source="decision-valid" target="step4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="680" as="sourcePoint" />
+            <mxPoint x="700" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 5. PROCESS IN QUEUE -->
+        <mxCell id="step5" value="5️⃣ IN QUEUE&#10;Queue Management&#10;&#10;Status = IN_QUEUE&#10;Aguarda análise&#10;do moderador" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="790" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-queue-process" edge="1" parent="1" source="step4" target="step5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- 6. MODERATOR REVIEW -->
+        <mxCell id="step6" value="6️⃣ MODERATOR REVIEW&#10;Queue Service&#10;&#10;Moderador analisa&#10;Aprova ou rejeita" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="425" y="930" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-process-review" edge="1" parent="1" source="step5" target="step6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- APPROVAL DECISION -->
+        <mxCell id="decision-approved" value="Aprovado?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="1070" width="80" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-review-decision" edge="1" parent="1" source="step6" target="decision-approved">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- REJECTED BY MODERATOR -->
+        <mxCell id="reject-moderator" value="❌ REJECTED&#10;Moderador rejeitou&#10;&#10;Status = REJECTED&#10;Notifica usuário" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f4b183;strokeColor=#e87f5f;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="150" y="1070" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-not-approved" edge="1" parent="1" source="decision-approved" target="reject-moderator">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="500" y="1110" as="sourcePoint" />
+            <mxPoint x="330" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 7. APPROVED -->
+        <mxCell id="step7" value="✅ APPROVED&#10;Order Service&#10;&#10;Status = APPROVED&#10;Entra em processamento" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#a9d08e;strokeColor=#70ad47;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="700" y="1070" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-approved" edge="1" parent="1" source="decision-approved" target="step7">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="1110" as="sourcePoint" />
+            <mxPoint x="700" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

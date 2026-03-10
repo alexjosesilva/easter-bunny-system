@@ -1,0 +1,57 @@
+<div class="container mt-4">
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <h2>📋 Meus Pedidos</h2>
+      <hr>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-12">
+      <button 
+        class="btn btn-sm me-2"
+        [ngClass]="selectedStatus === null ? 'btn-primary' : 'btn-outline-primary'"
+        (click)="loadOrders()"
+      >
+        Todos
+      </button>
+      <button 
+        *ngFor="let status of statuses"
+        class="btn btn-sm me-2"
+        [ngClass]="selectedStatus === status ? 'btn-primary' : 'btn-outline-primary'"
+        (click)="loadOrders(status)"
+      >
+        {{ status }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Carregando...</span>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && orders.length === 0" class="alert alert-info">
+    Nenhum pedido encontrado.
+  </div>
+
+  <div *ngIf="!loading && orders.length > 0" class="row">
+    <div *ngFor="let order of orders" class="col-md-6 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ order.childName }}</h5>
+          <p class="card-text">
+            <strong>Idade:</strong> {{ order.childAge }} anos<br>
+            <strong>Local:</strong> {{ order.city }}, {{ order.state }}<br>
+            <strong>Comportamento:</strong> {{ order.behaviorLevel }}<br>
+            <strong>Status:</strong>
+            <span [ngClass]="'badge ' + getStatusBadgeClass(order.status!)">
+              {{ order.status }}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

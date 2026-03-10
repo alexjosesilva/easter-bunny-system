@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="usecases" name="Use Cases">
+    <mxGraphModel dx="1400" dy="1200" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITULO -->
+        <mxCell id="titulo" value="👥 Diagrama de Casos de Uso - Sistema de Pedidos" style="text;html=1;align=center;fontSize=20;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="200" y="10" width="1000" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- SYSTEM BOUNDARY -->
+        <mxCell id="system" value="Easter Bunny Order System" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;fontSize=14;fontStyle=1;dashed=0;" parent="1" vertex="1">
+          <mxGeometry x="150" y="100" width="1100" height="900" as="geometry" />
+        </mxCell>
+
+        <!-- ACTORS -->
+        <!-- User -->
+        <mxCell id="user" value="👤 User&#10;(Child/Parent)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#a9d08e;strokeColor=#70ad47;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="250" width="60" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Moderator -->
+        <mxCell id="moderator" value="👔 Moderator&#10;(Team Member)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=10;fontColor=#ffffff;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="500" width="60" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Operator -->
+        <mxCell id="operator" value="🚚 Operator&#10;(Delivery)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="50" y="750" width="60" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- USE CASES -->
+        <!-- Authentication -->
+        <mxCell id="uc-login" value="🔐 Login" style="ellipse;whiteSpace=wrap;html=1;fillColor=#b4c7e7;strokeColor=#5b9bd5;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="300" y="150" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-register" value="📝 Register" style="ellipse;whiteSpace=wrap;html=1;fillColor=#b4c7e7;strokeColor=#5b9bd5;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="300" y="230" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Order Management (User) -->
+        <mxCell id="uc-create-order" value="📋 Create Order" style="ellipse;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="150" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-view-orders" value="👁️ View My Orders" style="ellipse;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="230" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-track-order" value="📍 Track Order" style="ellipse;whiteSpace=wrap;html=1;fillColor=#92d050;strokeColor=#70ad47;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="310" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Order Review (Moderator) -->
+        <mxCell id="uc-review-queue" value="📊 Review Queue" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffd966;strokeColor=#f0ad4e;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="450" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-approve-order" value="✅ Approve Order" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffd966;strokeColor=#f0ad4e;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="530" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-reject-order" value="❌ Reject Order" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffd966;strokeColor=#f0ad4e;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="610" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Delivery Management (Operator) -->
+        <mxCell id="uc-view-deliveries" value="📦 View Deliveries" style="ellipse;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="750" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-start-delivery" value="🚚 Start Delivery" style="ellipse;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="830" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-confirm-delivery" value="✔️ Confirm Delivery" style="ellipse;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="500" y="910" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- System Functions -->
+        <mxCell id="uc-send-notification" value="📧 Send Notification" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f4b183;strokeColor=#e87f5f;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="750" y="150" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="uc-generate-report" value="📊 Generate Report" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f4b183;strokeColor=#e87f5f;fontSize=10;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="750" y="230" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- RELATIONSHIPS -->
+        <!-- User relationships -->
+        <mxCell id="rel1" edge="1" parent="1" source="user" target="uc-login"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel2" edge="1" parent="1" source="user" target="uc-register"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel3" edge="1" parent="1" source="user" target="uc-create-order"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel4" edge="1" parent="1" source="user" target="uc-view-orders"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel5" edge="1" parent="1" source="user" target="uc-track-order"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Moderator relationships -->
+        <mxCell id="rel6" edge="1" parent="1" source="moderator" target="uc-login"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel7" edge="1" parent="1" source="moderator" target="uc-review-queue"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel8" edge="1" parent="1" source="moderator" target="uc-approve-order"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel9" edge="1" parent="1" source="moderator" target="uc-reject-order"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel10" edge="1" parent="1" source="moderator" target="uc-generate-report"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+        <!-- Operator relationships -->
+        <mxCell id="rel11" edge="1" parent="1" source="operator" target="uc-login"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel12" edge="1" parent="1" source="operator" target="uc-view-deliveries"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel13" edge="1" parent="1" source="operator" target="uc-start-delivery"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel14" edge="1" parent="1" source="operator" target="uc-confirm-delivery"><mxGeometry relative="1" as="geometry" /></mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

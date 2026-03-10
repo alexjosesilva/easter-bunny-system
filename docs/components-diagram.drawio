@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-03-10" agent="5.0" version="24.1.0" type="device">
+  <diagram id="components" name="Diagrama de Componentes">
+    <mxGraphModel dx="1500" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITULO -->
+        <mxCell id="titulo" value="🔧 Diagrama de Componentes - Microserviços" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fillColor=none;strokeColor=none;" parent="1" vertex="1">
+          <mxGeometry x="150" y="20" width="900" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- =============== ORDER SERVICE COMPONENTS =============== -->
+        <mxCell id="order-service-box" value="📋 ORDER SERVICE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7e6e6;strokeColor=#999999;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="80" y="100" width="280" height="420" as="geometry" />
+        </mxCell>
+
+        <!-- Order Controller -->
+        <mxCell id="order-controller" value="OrderController&#10;@RestController&#10;POST /orders&#10;GET /orders/{id}&#10;PUT /orders/{id}/status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="100" y="130" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Order Service -->
+        <mxCell id="order-service-comp" value="OrderService&#10;@Service&#10;createOrder()&#10;getOrderById()&#10;updateStatus()&#10;rejectOrder()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="240" y="130" width="110" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Order Repository -->
+        <mxCell id="order-repo" value="OrderRepository&#10;@Repository&#10;findByStatus()&#10;findByUserId()&#10;findById()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="100" y="240" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Order Entity -->
+        <mxCell id="order-entity" value="Order Entity&#10;@Document&#10;- id&#10;- childName&#10;- status&#10;- priority" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="240" y="240" width="110" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- MongoDB -->
+        <mxCell id="mongodb-order" value="🗄️ MongoDB&#10;Orders DB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="100" y="360" width="250" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Connections Order Service -->
+        <mxCell id="conn-ctrl-service" edge="1" parent="1" source="order-controller" target="order-service-comp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-service-repo" edge="1" parent="1" source="order-service-comp" target="order-repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-repo-entity" edge="1" parent="1" source="order-repo" target="order-entity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-entity-db" edge="1" parent="1" source="order-repo" target="mongodb-order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== QUEUE SERVICE COMPONENTS =============== -->
+        <mxCell id="queue-service-box" value="⏳ QUEUE SERVICE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7e6e6;strokeColor=#999999;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="390" y="100" width="280" height="420" as="geometry" />
+        </mxCell>
+
+        <!-- Queue Controller -->
+        <mxCell id="queue-controller" value="QueueController&#10;@RestController&#10;POST /queue/add&#10;GET /queue/pending&#10;GET /queue/next&#10;POST /process" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="410" y="130" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Priority Queue Service -->
+        <mxCell id="priority-queue-service" value="PriorityQueue&#10;Service&#10;addToQueue()&#10;getNext()&#10;moveToProcess()&#10;calcPriority()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="550" y="130" width="110" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Redis Template -->
+        <mxCell id="redis-template" value="ReactiveRedis&#10;Template&#10;opsForZSet()&#10;Publishing" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="410" y="240" width="130" height="80" as="geometry" />
+        </Cell>
+
+        <!-- Redis Cache -->
+        <mxCell id="redis-cache" value="⚡ Redis&#10;Sorted Set&#10;Priority Queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="410" y="360" width="250" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Connections Queue Service -->
+        <mxCell id="conn-queue-ctrl-service" edge="1" parent="1" source="queue-controller" target="priority-queue-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-queue-service-redis" edge="1" parent="1" source="priority-queue-service" target="redis-template">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-redis-template-cache" edge="1" parent="1" source="redis-template" target="redis-cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== AUTH SERVICE COMPONENTS =============== -->
+        <mxCell id="auth-service-box" value="🔐 AUTH SERVICE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7e6e6;strokeColor=#999999;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="700" y="100" width="280" height="420" as="geometry" />
+        </mxCell>
+
+        <!-- Auth Controller -->
+        <mxCell id="auth-controller" value="AuthController&#10;@RestController&#10;POST /login&#10;POST /register&#10;GET /validate" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="720" y="130" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Auth Service -->
+        <mxCell id="auth-service-comp" value="AuthService&#10;@Service&#10;authenticate()&#10;register()&#10;validateToken()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="860" y="130" width="110" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- JWT Provider -->
+        <mxCell id="jwt-provider" value="JwtToken&#10;Provider&#10;generateToken()&#10;validateToken()&#10;parseToken()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="720" y="240" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- User Repository -->
+        <mxCell id="user-repo" value="UserRepository&#10;@Repository&#10;findByUsername()&#10;findById()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="860" y="240" width="110" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- PostgreSQL -->
+        <mxCell id="postgres" value="🗄️ PostgreSQL&#10;Users DB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="720" y="360" width="250" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Connections Auth Service -->
+        <mxCell id="conn-auth-ctrl-service" edge="1" parent="1" source="auth-controller" target="auth-service-comp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-auth-jwt" edge="1" parent="1" source="auth-service-comp" target="jwt-provider">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-auth-repo" edge="1" parent="1" source="auth-service-comp" target="user-repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-user-repo-postgres" edge="1" parent="1" source="user-repo" target="postgres">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== DELIVERY SERVICE COMPONENTS =============== -->
+        <mxCell id="delivery-service-box" value="🚚 DELIVERY SERVICE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7e6e6;strokeColor=#999999;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="80" y="580" width="280" height="420" as="geometry" />
+        </mxCell>
+
+        <!-- Delivery Controller -->
+        <mxCell id="delivery-controller" value="DeliveryController&#10;@RestController&#10;POST /deliveries&#10;PUT /{id}/assign&#10;PUT /{id}/status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="100" y="610" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Delivery Service -->
+        <mxCell id="delivery-service-comp" value="DeliveryService&#10;@Service&#10;createDelivery()&#10;assignOperator()&#10;updateStatus()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4472c4;strokeColor=#203864;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="240" y="610" width="110" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Delivery Repository -->
+        <mxCell id="delivery-repo" value="DeliveryRepository&#10;@Repository&#10;findByStatus()&#10;findByOperator()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="100" y="720" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Delivery Entity -->
+        <mxCell id="delivery-entity" value="Delivery Entity&#10;@Document&#10;- id&#10;- status&#10;- operator" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#70ad47;strokeColor=#457527;fontSize=9;fontColor=#ffffff;" parent="1" vertex="1">
+          <mxGeometry x="240" y="720" width="110" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- MongoDB Delivery -->
+        <mxCell id="mongodb-delivery" value="🗄️ MongoDB&#10;Deliveries DB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#c5e0b4;strokeColor=#82b366;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="100" y="840" width="250" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Connections Delivery Service -->
+        <mxCell id="conn-delivery-ctrl-service" edge="1" parent="1" source="delivery-controller" target="delivery-service-comp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-delivery-service-repo" edge="1" parent="1" source="delivery-service-comp" target="delivery-repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-delivery-repo-entity" edge="1" parent="1" source="delivery-repo" target="delivery-entity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn-delivery-entity-db" edge="1" parent="1" source="delivery-repo" target="mongodb-delivery">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- =============== SHARED LIBS =============== -->
+        <mxCell id="shared-libs-box" value="📦 SHARED LIBRARIES" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7e6e6;strokeColor=#999999;fontSize=12;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="390" y="580" width="590" height="420" as="geometry" />
+        </mxCell>
+
+        <!-- DTOs -->
+        <mxCell id="dtos" value="DTOs&#10;OrderDTO&#10;AuthRequest&#10;AuthResponse&#10;DeliveryDTO" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="410" y="610" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Domain Models -->
+        <mxCell id="domain-models" value="Domain Models&#10;OrderStatus&#10;BehaviorLevel&#10;UserRole" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="520" y="610" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- JWT Provider (Shared) -->
+        <mxCell id="jwt-provider-shared" value="JWT Token&#10;Provider&#10;(Shared)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="630" y="610" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Exception Handlers -->
+        <mxCell id="exceptions" value="Exceptions&#10;BusinessException&#10;ResourceNotFound&#10;Unauthorized" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="740" y="610" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- API Response Handler -->
+        <mxCell id="api-response" value="API Response&#10;Handler&#10;Standarized&#10;Response Format" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="850" y="610" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Interceptors -->
+        <mxCell id="interceptors" value="Interceptors&#10;Auth Interceptor&#10;Error Handler&#10;Logging" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="410" y="720" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Guards -->
+        <mxCell id="guards" value="Guards&#10;Auth Guard&#10;Role Guard" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=9;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="520" y="720" width="100" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Mappers -->
+        <mxCell id="mappers" value="Mappers&#10;OrderMapper&#10;UserMapper" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffc000;strokeColor=#f0ad4e;fontSize=
