@@ -12,11 +12,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
-@Slf4j
 public class AuthService {
 
     private final UserRepository userRepository;
@@ -24,61 +25,71 @@ public class AuthService {
     private final JwtTokenProvider jwtTokenProvider;
 
     public Mono<AuthResponse> authenticate(AuthRequest request) {
-        return userRepository.findByUsername(request.getUsername())
+        return Mono.fromCallable(() -> userRepository.findByUsername(request.getUsername()))  // Converte Optional para Mono
+                .switchIfEmpty(Mono.error(new UnauthorizedException("Usuário não encontrado")))
+                .flatMap(optUser -> Mono.just(optUser.get()))  // Extrai User do Optional
                 .flatMap(user -> {
                     if (!user.isActive()) {
                         return Mono.error(new UnauthorizedException("Usuário inativo"));
                     }
+
                     if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
                         return Mono.error(new UnauthorizedException("Credenciais inválidas"));
                     }
-                    
-                    String token = jwtTokenProvider.generateToken(user.getUsername(), user.getRole().toString());
-                    
+
+                    String token = jwtTokenProvider.generateToken(
+                            user.getUsername(),
+                            user.getRole().name()  // .name() para enum
+                    );
+
                     return Mono.just(AuthResponse.builder()
                             .token(token)
                             .username(user.getUsername())
-                            .role(user.getRole())
+                            .role(user.getRole().name())
                             .expiresIn(jwtTokenProvider.getExpirationTime())
                             .build());
                 })
-                .switchIfEmpty(Mono.error(new UnauthorizedException("Usuário não encontrado")))
                 .doOnError(e -> log.error("Erro na autenticação de {}: {}", request.getUsername(), e.getMessage()));
     }
 
     public Mono<AuthResponse> register(AuthRequest request, String email) {
-        return userRepository.findByUsername(request.getUsername())
-                .flatMap(__ -> Mono.error(new IllegalArgumentException("Usuário já existe")))
-                .switchIfEmpty(
-                    Mono.defer(() -> {
-                        User newUser = User.builder()
-                                .id(UUID.randomUUID().toString())
-                                .username(request.getUsername())
-                                .password(passwordEncoder.encode(request.getPassword()))
-                                .email(email)
-                                .role(com.easterbunny.shared.domain.enums.UserRole.USER)
-                                .active(true)
-                                .build();
-                        
-                        return userRepository.save(newUser);
-                    })
-                )
-                .map(user -> {
-                    String token = jwtTokenProvider.generateToken(user.getUsername(), user.getRole().toString());
-                    return AuthResponse.builder()
-                            .token(token)
-                            .username(user.getUsername())
-                            .role(user.getRole())
-                            .expiresIn(jwtTokenProvider.getExpirationTime())
+        return Mono.defer(() -> Mono.fromCallable(() -> userRepository.findByUsername(request.getUsername())))
+                .flatMap(optUser -> {
+                    if (optUser.isPresent()) {
+                        return Mono.<AuthResponse>error(new IllegalArgumentException("Usuário já existe"));
+                    }
+                    // Cria o usuário
+                    User newUser = User.builder()
+                            .id(UUID.randomUUID().toString())
+                            .username(request.getUsername())
+                            .email(email)
+                            .password(passwordEncoder.encode(request.getPassword()))
+                            .role(com.easterbunny.shared.domain.enums.UserRole.USER)
+                            .active(true)
+                            .createdAt(LocalDateTime.now())
+                            .updatedAt(LocalDateTime.now())
                             .build();
+
+                    return Mono.fromCallable(() -> userRepository.save(newUser))
+                            .map(saved -> {
+                                String token = jwtTokenProvider.generateToken(
+                                        saved.getUsername(),
+                                        saved.getRole().name()
+                                );
+
+                                return AuthResponse.builder()
+                                        .token(token)
+                                        .username(saved.getUsername())
+                                        .role(saved.getRole().name())
+                                        .expiresIn(jwtTokenProvider.getExpirationTime())
+                                        .build();
+                            });
                 })
-                .doOnSuccess(__ -> log.info("Novo usuário registrado: {}", request.getUsername()));
+                .doOnSuccess(response -> log.info("Novo usuário registrado: {}", request.getUsername()))
+                .doOnError(e -> log.error("Erro no registro de {}: {}", request.getUsername(), e.getMessage()));
     }
 
-    public Mono<User> findByUsername(String username) {
-        return userRepository.findByUsername(username);
-    }
-
+    // Método auxiliar opcional para validação de token
     public Mono<Boolean> validateToken(String token) {
         return Mono.fromCallable(() -> jwtTokenProvider.validateToken(token));
     }

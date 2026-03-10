@@ -1,7 +1,10 @@
 /home/alex.jose/Documentos/projeto-teste-provider-pascoa/easter-bunny-system/easter-bunny-system/shared-libs/src/main/java/com/easterbunny/shared/dto/ApiResponse.java
+/home/alex.jose/Documentos/projeto-teste-provider-pascoa/easter-bunny-system/easter-bunny-system/shared-libs/src/main/java/com/easterbunny/shared/dto/AuthRequest.java
 /home/alex.jose/Documentos/projeto-teste-provider-pascoa/easter-bunny-system/easter-bunny-system/shared-libs/src/main/java/com/easterbunny/shared/domain/enums/OrderStatus.java
 /home/alex.jose/Documentos/projeto-teste-provider-pascoa/easter-bunny-system/easter-bunny-system/shared-libs/src/main/java/com/easterbunny/shared/dto/OrderDTO.java
 /home/alex.jose/Documentos/projeto-teste-provider-pascoa/easter-bunny-system/easter-bunny-system/shared-libs/src/main/java/com/easterbunny/shared/domain/enums/UserRole.java
 /home/alex.jose/Documentos/projeto-teste-provider-pascoa/easter-bunny-system/easter-bunny-system/shared-libs/src/main/java/com/easterbunny/shared/security/JwtTokenProvider.java
+/home/alex.jose/Documentos/projeto-teste-provider-pascoa/easter-bunny-system/easter-bunny-system/shared-libs/src/main/java/com/easterbunny/shared/exception/UnauthorizedException.java
 /home/alex.jose/Documentos/projeto-teste-provider-pascoa/easter-bunny-system/easter-bunny-system/shared-libs/src/main/java/com/easterbunny/shared/domain/enums/DeliveryPreference.java
+/home/alex.jose/Documentos/projeto-teste-provider-pascoa/easter-bunny-system/easter-bunny-system/shared-libs/src/main/java/com/easterbunny/shared/dto/AuthResponse.java
 /home/alex.jose/Documentos/projeto-teste-provider-pascoa/easter-bunny-system/easter-bunny-system/shared-libs/src/main/java/com/easterbunny/shared/domain/enums/BehaviorLevel.java

@@ -1,3 +1,13 @@
-com/easterbunny/shared/dto/ApiResponse.class
-com/easterbunny/shared/domain/enums/UserRole.class
 com/easterbunny/shared/dto/ApiResponse$ApiResponseBuilder.class
+com/easterbunny/shared/dto/AuthRequest.class
+com/easterbunny/shared/dto/ApiResponse.class
+com/easterbunny/shared/domain/enums/DeliveryPreference.class
+com/easterbunny/shared/dto/AuthResponse.class
+com/easterbunny/shared/domain/enums/OrderStatus.class
+com/easterbunny/shared/dto/OrderDTO$OrderDTOBuilder.class
+com/easterbunny/shared/domain/enums/BehaviorLevel.class
+com/easterbunny/shared/security/JwtTokenProvider.class
+com/easterbunny/shared/dto/AuthResponse$AuthResponseBuilder.class
+com/easterbunny/shared/domain/enums/UserRole.class
+com/easterbunny/shared/exception/UnauthorizedException.class
+com/easterbunny/shared/dto/OrderDTO.class

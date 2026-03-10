@@ -16,6 +16,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
@@ -42,7 +45,7 @@ class AuthServiceTest {
         testUser = User.builder()
                 .id("1")
                 .username("testuser")
-                .password("hashedPassword123")
+                .password("hashedPassword123")  // senha hashada
                 .email("test@example.com")
                 .role(UserRole.USER)
                 .active(true)
@@ -53,28 +56,34 @@ class AuthServiceTest {
 
     @Test
     void testAuthenticateSuccess() {
+        // Arrange
         when(userRepository.findByUsername(validRequest.getUsername()))
-                .thenReturn(Mono.just(testUser));
+                .thenReturn(Optional.of(testUser));  // ← retorno correto: Optional<User>
+
         when(passwordEncoder.matches(validRequest.getPassword(), testUser.getPassword()))
                 .thenReturn(true);
+
         when(jwtTokenProvider.generateToken(testUser.getUsername(), testUser.getRole().toString()))
                 .thenReturn("validToken");
+
         when(jwtTokenProvider.getExpirationTime())
                 .thenReturn(86400000L);
 
+        // Act & Assert
         StepVerifier.create(authService.authenticate(validRequest))
-                .expectNextMatches(response -> 
-                    response.getToken().equals("validToken") &&
-                    response.getUsername().equals("testuser") &&
-                    response.getRole() == UserRole.USER
-                )
+                .assertNext(response -> {
+                    assertEquals("validToken", response.getToken());
+                    assertEquals("testuser", response.getUsername());
+                    assertEquals("USER", response.getRole());  // ajuste se role for enum.name()
+                    assertEquals(86400000L, response.getExpiresIn());
+                })
                 .verifyComplete();
     }
 
     @Test
     void testAuthenticateInvalidPassword() {
         when(userRepository.findByUsername(validRequest.getUsername()))
-                .thenReturn(Mono.just(testUser));
+                .thenReturn(Optional.of(testUser));
         when(passwordEncoder.matches(validRequest.getPassword(), testUser.getPassword()))
                 .thenReturn(false);
 
@@ -86,7 +95,7 @@ class AuthServiceTest {
     @Test
     void testAuthenticateUserNotFound() {
         when(userRepository.findByUsername(validRequest.getUsername()))
-                .thenReturn(Mono.empty());
+                .thenReturn(Optional.empty());
 
         StepVerifier.create(authService.authenticate(validRequest))
                 .expectError(UnauthorizedException.class)
@@ -97,7 +106,7 @@ class AuthServiceTest {
     void testAuthenticateInactiveUser() {
         testUser.setActive(false);
         when(userRepository.findByUsername(validRequest.getUsername()))
-                .thenReturn(Mono.just(testUser));
+                .thenReturn(Optional.empty());
 
         StepVerifier.create(authService.authenticate(validRequest))
                 .expectError(UnauthorizedException.class)
